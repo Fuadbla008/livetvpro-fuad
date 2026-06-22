@@ -776,11 +776,10 @@
 
     <script>
         // ==================== ⚙️ CONFIGURATION ====================
-        const ITEMS_PER_PAGE = 40; // Change this to control channels per page
-        const MAX_PAGE_BUTTONS = 7; // Visible page number buttons
+        const ITEMS_PER_PAGE = 40;
+        const MAX_PAGE_BUTTONS = 7;
 
-        // ==================== 📡 CHANNEL DATABASE ====================
-        // 👇 ADD OR REMOVE CHANNELS HERE – just push objects to this array 👇
+        //  CHANNEL DATABASE 
         const channels = [
             {
                 name: "CloudFront Stream 1",
@@ -8919,9 +8918,9 @@
                 thumb: "📺"
             }
         ];
-        // 👆 END OF CHANNEL DATABASE – Add as many as you want above 👆
+        //  END OF CHANNEL DATABASE 
 
-        // ==================== APP STATE ====================
+        //  APP STATE 
         let favorites = JSON.parse(localStorage.getItem('liveTvHubFavs') || '[]');
         let activeCategory = 'all';
         let showFavOnly = false;
@@ -8930,7 +8929,7 @@
         let currentChannel = null;
         let hlsInstance = null; 
 
-        // ==================== DOM REFS ====================
+        //  DOM REFS 
         const $ = (s) => document.querySelector(s);
         const $$ = (s) => document.querySelectorAll(s);
 
@@ -8947,7 +8946,7 @@
         const videoInfoBar = $('#videoInfoBar');
         const toast = $('#toast');
 
-        // ==================== CATEGORIES ====================
+        //  CATEGORIES 
         const allCats = [...new Set(channels.map(c => c.cat))];
         const catOrder = [
             'Bangladeshi TV', 'Bangladeshi News', 'Indian News', 'Sports',
@@ -8957,7 +8956,7 @@
         const sortedCats = catOrder.filter(c => allCats.includes(c));
         allCats.forEach(c => { if (!sortedCats.includes(c)) sortedCats.push(c); });
 
-        // ==================== FUNCTIONS ====================
+        //  FUNCTIONS 
         function saveFavs() {
             localStorage.setItem('liveTvHubFavs', JSON.stringify(favorites));
             updateFavUI();
@@ -9245,7 +9244,7 @@
             renderPagination();
         });
 
-        // ==================== INIT ====================
+        //  INIT 
         function init() {
             renderAll();
             updateFavUI();
